@@ -8,3 +8,4 @@
 
 | 日期 | 仓库 | 功能 / 任务 | 层次 | 范围 | 工具 | 问题概述 | 清单回写 | 详细记录 |
 |------|------|-------------|------|------|------|----------|----------|----------|
+| 2026-11-28 | workbench | merge.py（合并 PR #5） | 运行环境 | 通用 | Claude Code（云端会话） | merge.py 依赖 gh pr view / checks / merge，底层走 GraphQL；Claude 云端会话（含项目模式线程）禁用 GraphQL，第一步查 PR 即失败，合并前的测试改动检查与 CI 检查全部失效。已改为 cli / rest 双后端，云端自动选 rest。retro 的 gh pr view / checks、看板（GitHub Projects）同样受影响，待处理 | 拟回写 runtime.md：“脚本依赖的接口（如 GraphQL）在目标运行环境中是否可用”，待确认 | [PR #6](https://github.com/yinchi-34/workbench/pull/6)、[dry-run 记录](https://github.com/yinchi-34/workbench/pull/6#issuecomment-7241800316) |
