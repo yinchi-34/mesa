@@ -188,6 +188,8 @@ It waits for all of the pull request's checks to finish and squash-merges and de
 
 It also refuses when the pull request modifies, deletes, or renames existing test files (new tests are not affected); after reviewing those tests, add `--allow-test-changes` to merge. This check complements the test-protection hook in the fullstack template.
 
+It can talk to GitHub through two backends: `--backend cli` uses the gh pr commands (GraphQL), and `--backend rest` uses only gh api (REST). The default, auto, picks rest inside Claude cloud sessions, where GraphQL is blocked, and cli elsewhere. Both backends apply the same checks.
+
 ## Script language conventions
 
 | Scenario | Language | Reason |

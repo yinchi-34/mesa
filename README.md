@@ -188,6 +188,8 @@ python <workbench 路径>/scripts/merge.py <PR 编号>
 
 PR 修改、删除或重命名已有测试文件时同样拒绝合并（新增测试不受影响），审阅相关测试后加 `--allow-test-changes` 方可合并。该检查是对 fullstack 模板中测试保护钩子的补充。
 
+与 GitHub 交互有两种后端：`--backend cli` 用 gh pr 命令（走 GraphQL），`--backend rest` 只用 gh api（REST）。默认 auto：在 Claude 云端会话中（禁用 GraphQL）自动选 rest，其他环境选 cli。两种后端的检查规则相同。
+
 ## 脚本语言约定
 
 | 场景 | 语言 | 原因 |
