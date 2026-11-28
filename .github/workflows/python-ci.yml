@@ -1,0 +1,104 @@
+# 可复用的 Python CI：只做 lint 和测试，依赖用 uv 管理。
+# 业务仓库调用方式见 templates/fullstack/.github/workflows/ci.yml。
+name: python-ci
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Python 项目所在目录（含 pyproject.toml）
+        type: string
+        default: "."
+      python-version-file:
+        description: 读取 Python 版本的文件，相对 working-directory
+        type: string
+        default: pyproject.toml
+      test-command:
+        description: 测试命令
+        type: string
+        default: uv run pytest
+      postgres-image:
+        description: 需要 PostgreSQL 时填镜像（如 postgres:16 或 pgvector/pgvector:pg16），留空则不启动
+        type: string
+        default: ""
+      redis-image:
+        description: 需要 Redis 时填镜像（如 redis:7），留空则不启动
+        type: string
+        default: ""
+      alert-on-main-failure:
+        description: "main 上失败时自动开 issue（需要调用方授予 issues: write）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    # image 为空字符串时服务容器不会启动，以此实现按需启用。
+    services:
+      postgres:
+        image: ${{ inputs.postgres-image }}
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: ${{ inputs.redis-image }}
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: ${{ inputs.working-directory }}/${{ inputs.python-version-file }}
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: 安装依赖
+        run: uv sync --frozen --all-extras
+
+      - name: ruff check
+        run: uv run --with ruff ruff check .
+
+      - name: ruff format
+        run: uv run --with ruff ruff format --check .
+
+      - name: 测试
+        env:
+          # 只在对应服务启用时提供连接串，测试据此决定是否跑依赖服务的用例。
+          DATABASE_URL: ${{ inputs.postgres-image != '' && 'postgresql://ci:ci@localhost:5432/ci' || '' }}
+          REDIS_URL: ${{ inputs.redis-image != '' && 'redis://localhost:6379/0' || '' }}
+        run: ${{ inputs.test-command }}
+
+  alert:
+    needs: lint-test
+    if: failure() && inputs.alert-on-main-failure && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: 开 issue 告警
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh issue create \
+            --title "main CI 失败（Python）：${SHA:0:7}" \
+            --body "推送到 main 的提交 ${SHA} 未通过 Python CI。运行记录：${RUN_URL}"

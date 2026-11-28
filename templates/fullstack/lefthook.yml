@@ -1,0 +1,33 @@
+# 克隆后运行一次 lefthook install。不得用 --no-verify 跳过。
+# 默认后端在 server/（Python，uv 管理），前端在 web/（pnpm）；目录不同时改 root。
+# Go 后端改用 algorithm 模板中的 gofmt / vet / go test 三条命令。
+pre-commit:
+  parallel: true
+  commands:
+    ruff-format:
+      root: "server/"
+      glob: "*.py"
+      run: uv run --with ruff ruff format --check {staged_files}
+    ruff-check:
+      root: "server/"
+      glob: "*.py"
+      run: uv run --with ruff ruff check {staged_files}
+    web-lint:
+      root: "web/"
+      glob: "*.{ts,tsx,vue,js}"
+      run: pnpm exec eslint {staged_files}
+    gitleaks:
+      run: gitleaks git --pre-commit --staged --redact --verbose
+
+pre-push:
+  parallel: true
+  commands:
+    server-test:
+      root: "server/"
+      run: uv run pytest
+    web-typecheck:
+      root: "web/"
+      run: pnpm run typecheck
+    web-test:
+      root: "web/"
+      run: pnpm run test

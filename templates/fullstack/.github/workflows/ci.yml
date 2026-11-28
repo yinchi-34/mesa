@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  # 固定版本号，workbench 改动不会直接打断本仓库；升级时手动改标签。
+  # 后端为 Go 时，把 server 换成 algorithm 模板中的 go-ci.yml 调用。
+  server:
+    uses: yinchi-34/workbench/.github/workflows/python-ci.yml@v0.2
+    with:
+      working-directory: server
+      # 测试需要数据库或缓存时填镜像，不需要则删掉这两行。
+      postgres-image: postgres:16
+      redis-image: redis:7
+
+  web:
+    uses: yinchi-34/workbench/.github/workflows/web-ci.yml@v0.2
+    with:
+      working-directory: web
