@@ -1,0 +1,73 @@
+# 可复用的前端 CI：lint、类型检查和单元测试，包管理用 pnpm。
+# 业务仓库调用方式见 templates/fullstack/.github/workflows/ci.yml。
+# 调用方的 package.json 须提供 lint、typecheck、test 三个脚本（test 应一次性运行，如 vitest run）。
+name: web-ci
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: 前端项目所在目录（含 package.json）
+        type: string
+        default: web
+      node-version-file:
+        description: 读取 Node 版本的文件，相对 working-directory
+        type: string
+        default: .nvmrc
+      alert-on-main-failure:
+        description: "main 上失败时自动开 issue（需要调用方授予 issues: write）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: ${{ inputs.working-directory }}/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ${{ inputs.working-directory }}/${{ inputs.node-version-file }}
+          cache: pnpm
+          cache-dependency-path: ${{ inputs.working-directory }}/pnpm-lock.yaml
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: lint
+        run: pnpm run lint
+
+      - name: 类型检查
+        run: pnpm run typecheck
+
+      - name: 测试
+        run: pnpm run test
+
+  alert:
+    needs: lint-test
+    if: failure() && inputs.alert-on-main-failure && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: 开 issue 告警
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh issue create \
+            --title "main CI 失败（前端）：${SHA:0:7}" \
+            --body "推送到 main 的提交 ${SHA} 未通过前端 CI。运行记录：${RUN_URL}"

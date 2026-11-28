@@ -14,7 +14,7 @@ on:
         type: string
         default: v2.5.0
       alert-on-main-failure:
-        description: main 上失败时自动开 issue（需要调用方授予 issues: write）
+        description: "main 上失败时自动开 issue（需要调用方授予 issues: write）"
         type: boolean
         default: true
 

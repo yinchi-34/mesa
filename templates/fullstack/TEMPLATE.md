@@ -15,8 +15,11 @@ spec 模板不在本模板中，由 [requirements-design](../../skills/requireme
 | .claude/hooks/protect_tests.py | PreToolUse 钩子：禁止 agent 修改已有测试文件，允许新建 | 复制一次 |
 | docs/api-index.md | 接口影响索引 | 复制一次 |
 | docs/notes/ | 问题记录 | 复制一次 |
+| lefthook.yml | pre-commit：ruff、eslint、gitleaks；pre-push：pytest、类型检查、前端测试。默认后端 server/、前端 web/ | 复制一次 |
+| .github/workflows/ci.yml | 调用 workbench 的 python-ci.yml 与 web-ci.yml，固定版本号 | 引用 |
+| .github/dependabot.yml | uv、npm 依赖与 Actions 版本更新 | 复制一次 |
 
-lefthook.yml、CI、dependabot、PR 模板按语言从其他模板选取（Go 部分与 algorithm 模板相同）。
+以上三个文件按 Python（uv）+ 前端（pnpm）编写。后端为 Go 时，lefthook 与 CI 改用 algorithm 模板中的对应部分；PR 模板与 algorithm 模板通用。web-ci.yml 要求前端 package.json 提供 lint、typecheck、test 三个脚本。
 
 ## 使用方法
 
@@ -31,6 +34,8 @@ lefthook.yml、CI、dependabot、PR 模板按语言从其他模板选取（Go �
 
 1. **钩子**（protect_tests.py）：agent 通过 Edit / Write / MultiEdit 修改已有测试文件时，操作被拒绝；新建测试文件不受限制，以便规划者编写测试。通过 Bash 命令（如 sed -i）进行的修改无法拦截。
 2. **合并检查**（workbench 的 merge.py）：PR 修改、删除或重命名已有测试文件时拒绝合并；开发者审阅相关测试后，加 `--allow-test-changes` 参数方可合并。
+
+两层使用同一套测试文件判断规则：除测试文件本身外，conftest.py、测试目录下的 fixtures/、`__fixtures__/`、`__snapshots__/` 与 .snap 快照文件也受保护，因为修改夹具或更新快照同样能让测试通过。
 
 已有测试如需修改，由开发者本人操作。Windows 原生环境若无 `python3` 命令，须将 settings.json 中的 `python3` 改为 `python`。
 

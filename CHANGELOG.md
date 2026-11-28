@@ -2,6 +2,10 @@
 
 ## 未发布
 
+- 补齐 Python + 前端技术栈的支持：新增可复用 CI python-ci.yml（ruff、pytest，可选 PostgreSQL / Redis 服务容器）与 web-ci.yml（pnpm，lint、类型检查、测试），均保留 main 失败开 issue；fullstack 模板新增 lefthook.yml、CI 调用示例（固定 v0.2，合并后需打标签）与 dependabot.yml；常见问题清单新增 lang-python.md、fw-fastapi.md，并在专项审查对应表中标明。
+- write-tests 升至 v2：新增异步与 FastAPI 测试写法（AsyncClient、依赖覆盖、流式与断开）和前端 Vitest + Vue Test Utils 一节。
+- 测试保护扩大范围：protect_tests.py 与 merge.py 将 conftest.py、测试目录下的 fixtures/、`__fixtures__/`、`__snapshots__/` 与 .snap 文件视为测试文件，防止通过修改夹具或更新快照让测试通过；testing.md 增加对应检查项。
+- 修复 go-ci.yml 中 alert-on-main-failure 的 description 未加引号导致 YAML 解析失败的问题（含 `issues: write` 的冒号），python-ci.yml、web-ci.yml 同样加引号。
 - 新增跨项目记录 evals/records/（进度汇总 progress.md、问题索引 issues.md）与 retro 技能（v1）：功能结束后将进度、问题与基线数据汇总到 workbench，通用问题经确认后回写常见问题清单。
 - 常见问题清单改为七层（功能、语言、框架与中间件、依赖、资源开销、测试本身、运行环境），移至 evals/checklists/common-issues/，语言层与框架层按技术栈拆分文件（Go、TypeScript、gin、Vue 3、数据库、Redis）。
 - spec 模板新增"资源开销估算"表（计算、网络、存储，单列大模型 token）；规模估算增加大模型 token 一项。

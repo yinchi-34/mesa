@@ -28,7 +28,9 @@ CHECKS_PASSED = 0
 
 
 # 测试文件的判断规则，与 templates/fullstack/.claude/hooks/protect_tests.py 保持一致。
-TEST_DIRS = {"__tests__", "testdata"}
+# 夹具、快照与测试同属验收标准：改 conftest.py、fixtures 数据或更新快照，同样能让测试“通过”。
+TEST_DIRS = {"__tests__", "testdata", "__snapshots__", "__fixtures__"}
+TEST_ROOTS = {"tests", "test"}
 JS_EXTS = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".vue"}
 
 
@@ -39,7 +41,13 @@ class MergeRefused(Exception):
 def is_test_file(path: str) -> bool:
     p = PurePosixPath(path.replace("\\", "/"))
     name = p.name
-    if TEST_DIRS & set(p.parts[:-1]):
+    dirs = set(p.parts[:-1])
+    if TEST_DIRS & dirs:
+        return True
+    # 只认测试目录下的 fixtures/，避免误伤业务代码里同名的目录。
+    if "fixtures" in dirs and TEST_ROOTS & dirs:
+        return True
+    if name == "conftest.py" or name.endswith(".snap"):
         return True
     if name.endswith("_test.go"):
         return True

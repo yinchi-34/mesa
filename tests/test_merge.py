@@ -140,6 +140,12 @@ class IsTestFileTest(unittest.TestCase):
             "web/src/spec.ts": False,
             "docs/specs/quote.md": False,
             "web\\src\\quote.test.js": True,
+            "server/conftest.py": True,
+            "server/tests/fixtures/prompts.json": True,
+            "server/app/fixtures/seed.json": False,
+            "web/src/__snapshots__/Quote.spec.ts.snap": True,
+            "web/src/__fixtures__/reply.json": True,
+            "server/app/conftest_helpers.py": False,
         }
         for path, want in cases.items():
             with self.subTest(path=path):
