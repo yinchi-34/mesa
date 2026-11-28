@@ -86,6 +86,11 @@ class SameRulesTest(unittest.TestCase):
             "__tests__/a.ts",
             "testdata/x",
             "docs/specs/a.md",
+            "conftest.py",
+            "tests/fixtures/a.json",
+            "app/fixtures/a.json",
+            "__snapshots__/a.snap",
+            "__fixtures__/a.json",
         ]
         for p in paths:
             with self.subTest(path=p):
