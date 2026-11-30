@@ -2,6 +2,7 @@
 
 ## 未发布
 
+- 基底层新增“文档”规则：spec、计划、README、CHANGELOG、PR 描述、提交信息及审查报告统一采用书面风格，不以第二人称称呼读者，待决事项列为“待确认问题”。
 - merge.py 改为策略模式，提供 cli（gh pr 命令，GraphQL）与 rest（仅 gh api）两种后端，`--backend` 默认 auto：Claude 云端会话中选 rest，其他环境选 cli。rest 后端轮询 check run 与 commit status，无任何检查时拒绝，合并时锁定 head sha；PR 参数支持编号与链接。
 - 补齐 Python + 前端技术栈的支持：新增可复用 CI python-ci.yml（ruff、pytest，可选 PostgreSQL / Redis 服务容器）与 web-ci.yml（pnpm，lint、类型检查、测试），均保留 main 失败开 issue；fullstack 模板新增 lefthook.yml、CI 调用示例（固定 v0.2，合并后需打标签）与 dependabot.yml；常见问题清单新增 lang-python.md、fw-fastapi.md，并在专项审查对应表中标明。
 - write-tests 升至 v2：新增异步与 FastAPI 测试写法（AsyncClient、依赖覆盖、流式与断开）和前端 Vitest + Vue Test Utils 一节。
