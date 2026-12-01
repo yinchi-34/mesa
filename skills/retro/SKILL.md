@@ -4,7 +4,7 @@ description: 一个功能或任务完成、中止，或用户要求复盘时使�
 argument-hint: "<功能名或任务编号>"
 ---
 
-# 复盘（v1）
+# 复盘（v2）
 
 ## 启动参数
 
@@ -19,7 +19,10 @@ argument-hint: "<功能名或任务编号>"
 ## 步骤
 
 1. **定位 workbench 仓库**。本技能由 sync.py 以链接方式同步，执行 `readlink -f ~/.claude/skills/retro`（Codex 为 `~/.agents/skills/retro`），结果向上两级即为 workbench 根目录。sync.py 无法建立链接时会改为复制（例如 Windows 未开启相应权限），此时无法通过链接定位，须询问用户。
-2. **收集资料**。在当前业务仓库中读取：本功能的 spec、docs/plans/ 中的任务列表、docs/notes/ 中的问题记录、相关 PR（`gh pr view`、`gh pr checks`）以及审查报告中的打回次数。
+2. **收集资料**。在当前业务仓库中读取：本功能的 spec、docs/plans/ 中的任务列表、docs/notes/ 中的问题记录、相关 PR 以及审查报告中的打回次数。PR 信息统一通过 REST 接口读取，不使用 `gh pr view`、`gh pr checks`：这两个命令依赖 GraphQL，在 Claude 云端会话中不可用。
+   - PR 基本信息与合并状态：`gh api repos/{owner}/{repo}/pulls/<编号>`
+   - 按分支查找 PR：`gh api "repos/{owner}/{repo}/pulls?state=all&head={owner}:<分支名>"`
+   - 首次 CI 是否通过：按 `gh api repos/{owner}/{repo}/pulls/<编号>/commits` 的顺序，逐个查询 `gh api repos/{owner}/{repo}/commits/<sha>/check-runs`，取第一个有检查结果的提交为准（CI 只在每次推送的最新提交上运行，较早的提交可能没有检查结果）
 3. **更新进度汇总**（evals/records/progress.md）。按仓库与功能名查找对应行：存在则更新阶段、返工次数、问题数与日期；不存在则追加一行。
 4. **追加基线数据**（evals/prompts/results/baseline.csv）。每个已合并的任务追加一行，列含义见 evals/README.md。token 数通过 `npx ccusage session` 查询；无法获取的字段留空，并在 notes 中说明原因。
 5. **登记问题**（evals/records/issues.md）。对 docs/notes/ 中本功能的每条记录：

@@ -12,4 +12,4 @@ permissions:
 jobs:
   go:
     # 固定版本号，workbench 改动不会直接打断本仓库；升级时手动改标签。
-    uses: yinchi-34/workbench/.github/workflows/go-ci.yml@v0.1
+    uses: yinchi-34/workbench/.github/workflows/go-ci.yml@v0.2
