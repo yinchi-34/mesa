@@ -44,7 +44,7 @@ jobs:
         env:
           GLOBS: ${{ inputs.markdown-globs }}
           VERSION: ${{ inputs.markdownlint-version }}
-        # GLOBS 不加引号，以便按空格拆成多个参数；glob 本身由 markdownlint-cli2 展开。
+        # GLOBS 不加引号，以便按空格拆分为多个参数；set -f 关闭 shell 展开，glob 由 markdownlint-cli2 自行展开。
         run: |
           set -f
           npx --yes "markdownlint-cli2@${VERSION}" $GLOBS

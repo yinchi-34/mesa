@@ -1,9 +1,9 @@
-## 改了什么
+## 变更内容
 
-## 为什么
+## 变更原因
 
-## 怎么验证的
+## 验证方式
 
-- [ ] 本地 `python scripts/check_papers.py` 通过
-- [ ] 钩子全部通过，没有用 --no-verify
+- [ ] 本地 `python scripts/check_papers.py` 已通过
+- [ ] 全部钩子已通过，未使用 `--no-verify`
 - [ ] 数字与结论已对照原文核对
