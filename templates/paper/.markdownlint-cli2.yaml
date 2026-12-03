@@ -1,0 +1,10 @@
+# Markdown 检查规则。中文段落不按行长折行，因此关闭行长限制。
+config:
+  default: true
+  MD013: false        # 行长
+  MD024:
+    siblings_only: true  # 不同父标题下允许同名小标题
+  MD033: false        # 允许内联 HTML，如 <!-- --> 占位注释
+  MD041: false        # 标题由 front matter 的 title 提供；CLAUDE.md 与 PR 模板也不以一级标题开头
+ignores:
+  - node_modules/**
