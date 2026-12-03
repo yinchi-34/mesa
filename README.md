@@ -99,12 +99,11 @@ workbench/
 │   ├── tech-research/SKILL.md # 新功能调研
 │   ├── requirements-design/  # 需求设计：SKILL.md 与按功能类型区分的参考文件
 │   ├── retro/SKILL.md        # 复盘：汇总进度、问题与基线数据
-│   ├── paper-summary/SKILL.md # 论文总结：三遍阅读、注明出处、区分原文结论与个人观点
 │   └── role-*/               # 6 个协作角色：产品经理、负责人、规划者、执行者、审查者、专项审查者
 ├── templates/
 │   ├── algorithm/            # 刷题类 Go 仓库模板（说明见 TEMPLATE.md）
 │   ├── fullstack/            # 前后端多 agent 协作模板：子 agent 配置、接口影响索引、测试保护钩子
-│   └── paper/                # 论文总结类仓库模板：总结格式、格式检查脚本、markdownlint
+│   └── paper/                # 论文总结类仓库模板：总结格式、格式检查脚本、markdownlint、技能骨架
 ├── .github/workflows/
 │   ├── go-ci.yml             # 可复用 CI：gofmt、vet、golangci-lint、test；main 失败开 issue
 │   ├── python-ci.yml         # 可复用 CI：ruff、pytest，可选 PostgreSQL / Redis 服务；main 失败开 issue

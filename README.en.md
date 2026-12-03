@@ -99,12 +99,11 @@ workbench/
 │   ├── tech-research/SKILL.md # Research for new features
 │   ├── requirements-design/  # Requirements design: SKILL.md plus reference files by feature type
 │   ├── retro/SKILL.md        # Retrospective: aggregates progress, issues, and baseline data
-│   ├── paper-summary/SKILL.md # Paper summaries: three-pass reading, cited sources, author claims kept apart from own views
 │   └── role-*/               # 6 collaboration roles: product manager, lead, planner, executor, reviewer, specialist reviewer
 ├── templates/
 │   ├── algorithm/            # Template for Go algorithm-practice repositories (see TEMPLATE.md)
 │   ├── fullstack/            # Template for frontend/backend multi-agent work: subagent configs, API impact index, test-protection hook
-│   └── paper/                # Template for paper-summary repositories: summary format, format checker, markdownlint
+│   └── paper/                # Template for paper-summary repositories: summary format, format checker, markdownlint, skill skeleton
 ├── .github/workflows/
 │   ├── go-ci.yml             # Reusable CI: gofmt, vet, golangci-lint, test; opens an issue when main fails
 │   ├── python-ci.yml         # Reusable CI: ruff, pytest, optional PostgreSQL / Redis services; opens an issue when main fails
