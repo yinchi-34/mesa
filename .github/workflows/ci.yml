@@ -1,4 +1,4 @@
-# workbench 自身的 CI：检查同步脚本。
+# workbench 自身的 CI：检查工具脚本与架构图规范。
 name: ci
 
 on:
@@ -21,3 +21,4 @@ jobs:
       - uses: astral-sh/ruff-action@v3
       - run: ruff format --check .
       - run: python -m unittest discover -s tests -v
+      - run: python scripts/diagrams.py check

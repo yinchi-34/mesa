@@ -1,0 +1,121 @@
+# 架构图全局样式、字体与布局预算配置。
+# 遵循 cathrynlavery/diagram-design 规范，工具与模板版本在此集中锁定。
+
+[tool]
+name = "diagram-design"
+repository = "https://github.com/cathrynlavery/diagram-design"
+version = "2.6.192"
+commit = "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6"
+font_source = "system"
+template_file = "docs/diagrams/template.html"
+template_sha256 = "5e32bfae15a028f497d53cfea93fb4f0bf030ef5a40edeea37da4644965eee47"
+
+[palette]
+paper = "#f5f5f5"
+paper_2 = "#ececec"
+white = "#ffffff"
+ink = "#2d3142"
+ink_strong = "#111111"
+muted = "#4f5d75"
+soft = "#5a6580"
+accent = "#bf4520"
+link = "#2e5aa8"
+zone_fill_opacity = 0.02
+zone_stroke_opacity = 0.12
+
+[treatments.focal]
+fill = "#bf4520"
+fill_opacity = 0.08
+stroke = "#bf4520"
+stroke_opacity = 1.0
+stroke_dasharray = ""
+tag_stroke = "#bf4520"
+tag_stroke_opacity = 0.50
+tag_text = "#bf4520"
+
+[treatments.backend]
+fill = "#ffffff"
+fill_opacity = 1.0
+stroke = "#2d3142"
+stroke_opacity = 1.0
+stroke_dasharray = ""
+tag_stroke = "#2d3142"
+tag_stroke_opacity = 0.40
+tag_text = "#2d3142"
+
+[treatments.store]
+fill = "#2d3142"
+fill_opacity = 0.05
+stroke = "#4f5d75"
+stroke_opacity = 1.0
+stroke_dasharray = ""
+tag_stroke = "#4f5d75"
+tag_stroke_opacity = 0.50
+tag_text = "#4f5d75"
+
+[treatments.input]
+fill = "#4f5d75"
+fill_opacity = 0.10
+stroke = "#5a6580"
+stroke_opacity = 1.0
+stroke_dasharray = ""
+tag_stroke = "#5a6580"
+tag_stroke_opacity = 0.45
+tag_text = "#5a6580"
+
+[treatments.security]
+fill = "#bf4520"
+fill_opacity = 0.05
+stroke = "#bf4520"
+stroke_opacity = 0.65
+stroke_dasharray = "4,4"
+tag_stroke = "#bf4520"
+tag_stroke_opacity = 0.50
+tag_text = "#bf4520"
+
+[treatments.external]
+fill = "#2d3142"
+fill_opacity = 0.03
+stroke = "#2d3142"
+stroke_opacity = 0.30
+stroke_dasharray = ""
+tag_stroke = "#5a6580"
+tag_stroke_opacity = 0.40
+tag_text = "#5a6580"
+
+[typography]
+sans = "'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif"
+serif = "'Instrument Serif', 'Noto Serif CJK SC', 'Noto Serif SC', Georgia, serif"
+mono = "'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace"
+node_name_px = 14
+node_sublabel_px = 12
+node_tag_px = 8
+zone_code_px = 8
+zone_title_px = 14
+zone_summary_px = 12
+edge_label_px = 12
+callout_eyebrow_px = 8
+callout_body_px = 13
+legend_header_px = 8
+legend_item_px = 12
+cjk_min_px = 12
+cjk_advance_em = 1.00
+sans_advance_em = 0.60
+mono_advance_em = 0.62
+
+[layout]
+grid = 4
+outer_margin = 24
+zone_radius = 8
+node_radius = 6
+tag_radius = 2
+corner_radius = 8
+node_inner_padding_x = 14
+port_corner_clearance = 8
+shared_port_min_gap = 12
+parallel_connector_min_gap = 12
+label_stroke_min_gap = 6
+label_stroke_max_gap = 12
+max_focal_nodes = 2
+max_nodes = 12
+max_edges = 16
