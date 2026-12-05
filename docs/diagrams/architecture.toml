@@ -1,0 +1,345 @@
+# workbench 闭环总架构图机器可读清单与布局配置。
+# 修改本文件后请运行 `python scripts/diagrams.py build` 重新生成 SVG，切勿直接编辑生成的 SVG。
+
+[diagram]
+id = "workbench-architecture"
+type = "architecture"
+preset = "fit"
+detail = "balanced"
+audience = "engineer"
+eyebrow = "ARCHITECTURE · CLOSED-LOOP WORKFLOW"
+title = "workbench 规则分发与经验沉淀闭环架构"
+desc = "展示规则自 Mesa 经 Sweetwater 下发至 Host，以及经验经 Pearl、Maze、Cradle、Forge 与 GitHub PR 回流 Mesa 的三层八组件闭环。"
+viewbox = [0, 0, 1080, 656]
+svg_output = "docs/diagrams/architecture.svg"
+doc_ref = "docs/architecture.md"
+
+[semantics]
+required_paths = [
+  ["mesa", "sweetwater", "host"],
+  ["host", "pearl", "maze", "cradle", "forge", "github-pr", "mesa"],
+  ["forge", "cradle"],
+]
+
+# ---- 三层边界区域（zones） ----
+
+[[zones]]
+id = "layer-source"
+code = "LAYER 01 · SOURCE"
+name = "规则源与准入层"
+summary = "单一事实源与人工把关"
+x = 40
+y = 40
+width = 708
+height = 128
+header_width = 148
+
+[[zones]]
+id = "layer-engine"
+code = "LAYER 02 · ENGINE"
+name = "分发与孵化引擎层"
+summary = "下发同步与候选衰减筛选"
+x = 40
+y = 216
+width = 1000
+height = 128
+header_width = 148
+
+[[zones]]
+id = "layer-runtime"
+code = "LAYER 03 · RUNTIME"
+name = "业务仓库运行层"
+summary = "承载规则与多源信号采集"
+x = 40
+y = 392
+width = 1000
+height = 128
+header_width = 148
+
+# ---- 八个闭环组件（nodes） ----
+
+[[nodes]]
+id = "mesa"
+zone = "layer-source"
+treatment = "focal"
+tag = "SOURCE"
+name = "Mesa"
+sublabel = "四层规则 · 技能 · CI"
+x = 228
+y = 60
+width = 204
+height = 88
+
+[[nodes]]
+id = "github-pr"
+zone = "layer-source"
+treatment = "security"
+tag = "GATE"
+name = "GitHub PR"
+sublabel = "CI · AI 预审 · 人工合并"
+x = 520
+y = 60
+width = 204
+height = 88
+
+[[nodes]]
+id = "sweetwater"
+zone = "layer-engine"
+treatment = "backend"
+tag = "SYNC"
+name = "Sweetwater"
+sublabel = "规则下发 · 偏离检测"
+x = 228
+y = 236
+width = 204
+height = 88
+
+[[nodes]]
+id = "forge"
+zone = "layer-engine"
+treatment = "focal"
+tag = "PROMOTE"
+name = "Forge"
+sublabel = "计数衰减 · 阈值 3 晋升"
+x = 520
+y = 236
+width = 204
+height = 88
+
+[[nodes]]
+id = "cradle"
+zone = "layer-engine"
+treatment = "store"
+tag = "STORE"
+name = "Cradle"
+sublabel = "云端存储 · 来源与指纹"
+x = 812
+y = 236
+width = 204
+height = 88
+
+[[nodes]]
+id = "host"
+zone = "layer-runtime"
+treatment = "input"
+tag = "REPO"
+name = "Host"
+sublabel = "业务仓库 · 本地改动"
+x = 228
+y = 412
+width = 204
+height = 88
+
+[[nodes]]
+id = "pearl"
+zone = "layer-runtime"
+treatment = "backend"
+tag = "COLLECT"
+name = "Pearl"
+sublabel = "钩子与 Actions 采集"
+x = 520
+y = 412
+width = 204
+height = 88
+
+[[nodes]]
+id = "maze"
+zone = "layer-runtime"
+treatment = "backend"
+tag = "ROUTE"
+name = "Maze"
+sublabel = "信号定层 · 去向路由"
+x = 812
+y = 412
+width = 204
+height = 88
+
+# ---- 有向关系清单（edges） ----
+
+[[edges]]
+id = "mesa-to-sweetwater"
+source = "mesa"
+target = "sweetwater"
+direction = "forward"
+flow = "downward"
+style = "accent"
+source_side = "bottom"
+target_side = "top"
+label = "规则与技能"
+label_placement = "right"
+label_gap = 8
+
+[[edges]]
+id = "sweetwater-to-host"
+source = "sweetwater"
+target = "host"
+direction = "forward"
+flow = "downward"
+style = "accent"
+source_side = "bottom"
+target_side = "top"
+label = "增量下发"
+label_placement = "right"
+label_gap = 8
+
+[[edges]]
+id = "host-to-pearl"
+source = "host"
+target = "pearl"
+direction = "forward"
+flow = "upward"
+style = "default"
+source_side = "right"
+target_side = "left"
+label = "触发信号"
+label_placement = "above"
+label_gap = 8
+
+[[edges]]
+id = "pearl-to-maze"
+source = "pearl"
+target = "maze"
+direction = "forward"
+flow = "upward"
+style = "default"
+source_side = "right"
+target_side = "left"
+label = "脱敏事件"
+label_placement = "above"
+label_gap = 8
+
+[[edges]]
+id = "maze-to-cradle"
+source = "maze"
+target = "cradle"
+direction = "forward"
+flow = "upward"
+style = "default"
+source_side = "top"
+target_side = "bottom"
+label = "候选入池"
+label_placement = "left"
+label_gap = 8
+
+[[edges]]
+id = "cradle-to-forge"
+source = "cradle"
+target = "forge"
+direction = "forward"
+flow = "upward"
+style = "default"
+source_side = "left"
+target_side = "right"
+source_offset = -12
+target_offset = -12
+label = "读取计数"
+label_placement = "above"
+label_gap = 8
+
+[[edges]]
+id = "forge-to-cradle"
+source = "forge"
+target = "cradle"
+direction = "forward"
+flow = "feedback"
+style = "dashed"
+source_side = "right"
+target_side = "left"
+source_offset = 12
+target_offset = 12
+label = "状态回写"
+label_placement = "below"
+label_gap = 8
+
+[[edges]]
+id = "forge-to-github-pr"
+source = "forge"
+target = "github-pr"
+direction = "forward"
+flow = "upward"
+style = "accent"
+source_side = "top"
+target_side = "bottom"
+label = "达标开 PR"
+label_placement = "right"
+label_gap = 8
+
+[[edges]]
+id = "github-pr-to-mesa"
+source = "github-pr"
+target = "mesa"
+direction = "forward"
+flow = "upward"
+style = "accent"
+source_side = "left"
+target_side = "right"
+label = "合并入库"
+label_placement = "above"
+label_gap = 8
+
+# ---- 闭环原则批注（callouts） ----
+
+[[callouts]]
+id = "closed-loop-note"
+eyebrow = "CLOSED-LOOP PRINCIPLE"
+lines = [
+  "规则自上而下持续下发至业务仓库，",
+  "高频经验经筛选与人工把关回流规则源。",
+]
+x = 776
+y = 56
+width = 264
+height = 96
+
+# ---- 底部图例条（legend） ----
+
+[legend]
+y = 556
+
+[[legend.items]]
+kind = "node:focal"
+label = "核心枢纽（焦点）"
+x = 40
+row = 0
+
+[[legend.items]]
+kind = "node:backend"
+label = "处理与路由组件"
+x = 240
+row = 0
+
+[[legend.items]]
+kind = "node:store"
+label = "云端经验存储"
+x = 440
+row = 0
+
+[[legend.items]]
+kind = "node:security"
+label = "准入审核闸门"
+x = 640
+row = 0
+
+[[legend.items]]
+kind = "node:input"
+label = "业务仓库载体"
+x = 840
+row = 0
+
+[[legend.items]]
+kind = "edge:accent"
+label = "规则下发与晋升主链路"
+x = 40
+row = 1
+
+[[legend.items]]
+kind = "edge:default"
+label = "经验采集与入池链路"
+x = 240
+row = 1
+
+[[legend.items]]
+kind = "edge:dashed"
+label = "异步状态回写"
+x = 440
+row = 1
