@@ -2,6 +2,8 @@
 
 ## 未发布
 
+- 新增 `architecture-diagram` 技能（v1）与 `scripts/check_diagrams.py`：规定架构图基于 `diagram-design` 维护自包含 `HTML` 源文件并导出独立 `SVG`，CI 校验 `SVG` 由源文件生成且未手改；`code-review` 升至 v2，增加涉及架构图时执行浏览器渲染检查项。
+- 新增 `docs/architecture.md` 与 `docs/diagrams/architecture.svg`：明确 `workbench` `v1.0` 已实现范围与远期规划组件的职责边界。
 - retro 升至 v2：读取 PR 信息改用 REST 接口（gh api），不再依赖 GraphQL 的 gh pr view / checks，可在 Claude 云端会话中使用。
 - algorithm 模板的 CI 改为引用 go-ci.yml@v0.2。v0.1 标签从未创建，且 v0.2 之前的 go-ci.yml 存在 YAML 解析错误，无法使用。
 - 基底层新增“文档”规则：spec、计划、README、CHANGELOG、PR 描述、提交信息及审查报告统一采用书面风格，不以第二人称称呼读者，待决事项列为“待确认问题”。
