@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="workbench-architecture-root" viewBox="0 0 1080 656" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="workbench-architecture-title workbench-architecture-desc">
+  <title id="workbench-architecture-title">workbench 总体架构图（v1.0 与远期闭环规划）</title>
+  <desc id="workbench-architecture-desc">展示 workbench v1.0 已实现的规则源 Mesa、分发层 Sweetwater、业务仓库 Host 与准入闸门 GitHub PR 实线链路，以及 v1.0 之后规划的 Pearl、Maze、Cradle、Forge 虚线经验上行链路。</desc>
+  <defs>
+    <marker id="workbench-architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+    <marker id="workbench-architecture-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+    <marker id="workbench-architecture-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="656" fill="#f5f5f5"/>
+  <rect id="zone-layer-source" x="40" y="40" width="708" height="128" rx="8" fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="60" y="76" fill="#5a6580" font-size="8" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">LAYER 01 · SOURCE</text>
+  <text x="60" y="102" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">规则源与准入层</text>
+  <text x="60" y="126" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">事实源与合并把关（v1.0）</text>
+  <rect id="zone-layer-engine" x="40" y="216" width="1000" height="128" rx="8" fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="60" y="252" fill="#5a6580" font-size="8" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">LAYER 02 · ENGINE</text>
+  <text x="60" y="278" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">分发与孵化引擎层</text>
+  <text x="60" y="302" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">同步分发与远期候选孵化</text>
+  <rect id="zone-layer-runtime" x="40" y="392" width="1000" height="128" rx="8" fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="60" y="428" fill="#5a6580" font-size="8" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">LAYER 03 · RUNTIME</text>
+  <text x="60" y="454" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">业务仓库运行层</text>
+  <text x="60" y="478" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">业务承载与远期信号上行</text>
+
+  <line id="edge-mesa-to-sweetwater" x1="330" y1="148" x2="330" y2="236" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workbench-architecture-arrow-accent)"/>
+  <line id="edge-sweetwater-to-host" x1="330" y1="324" x2="330" y2="412" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workbench-architecture-arrow-accent)"/>
+  <line id="edge-host-to-pearl" x1="432" y1="456" x2="520" y2="456" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-pearl-to-maze" x1="724" y1="456" x2="812" y2="456" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-maze-to-cradle" x1="914" y1="412" x2="914" y2="324" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-cradle-to-forge" x1="812" y1="268" x2="724" y2="268" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-forge-to-cradle" x1="724" y1="292" x2="812" y2="292" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-forge-to-github-pr" x1="622" y1="236" x2="622" y2="148" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-github-pr-to-mesa" x1="520" y1="104" x2="432" y2="104" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workbench-architecture-arrow-accent)"/>
+
+  <rect id="mask-mesa-to-sweetwater" x="338" y="182" width="76" height="20" rx="2" fill="#f5f5f5"/>
+  <text x="376" y="197" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">规则与配置</text>
+  <rect id="mask-sweetwater-to-host" x="338" y="358" width="76" height="20" rx="2" fill="#f5f5f5"/>
+  <text x="376" y="373" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">同步与模板</text>
+  <rect id="mask-host-to-pearl" x="444" y="428" width="64" height="20" rx="2" fill="#f5f5f5"/>
+  <text x="476" y="443" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">开发信号</text>
+  <rect id="mask-pearl-to-maze" x="736" y="428" width="64" height="20" rx="2" fill="#f5f5f5"/>
+  <text x="768" y="443" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">脱敏事件</text>
+  <rect id="mask-maze-to-cradle" x="842" y="358" width="64" height="20" rx="2" fill="#f5f5f5"/>
+  <text x="874" y="373" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">候选入池</text>
+  <rect id="mask-cradle-to-forge" x="736" y="240" width="64" height="20" rx="2" fill="#f5f5f5"/>
+  <text x="768" y="255" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">候选计数</text>
+  <rect id="mask-forge-to-cradle" x="736" y="300" width="64" height="20" rx="2" fill="#f5f5f5"/>
+  <text x="768" y="315" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">状态回写</text>
+  <rect id="mask-forge-to-github-pr" x="630" y="182" width="64" height="20" rx="2" fill="#f5f5f5"/>
+  <text x="662" y="197" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">候选 PR</text>
+  <rect id="mask-github-pr-to-mesa" x="444" y="76" width="64" height="20" rx="2" fill="#f5f5f5"/>
+  <text x="476" y="91" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">审查合并</text>
+
+  <rect x="228" y="60" width="204" height="88" rx="6" fill="#f5f5f5"/>
+  <rect id="node-mesa" x="228" y="60" width="204" height="88" rx="6" fill="#bf4520" fill-opacity="0.08" stroke="#bf4520" stroke-width="1"/>
+  <rect x="238" y="68" width="80" height="14" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="278" y="78" fill="#bf4520" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SOURCE · V1.0</text>
+  <text x="330" y="108" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">Mesa</text>
+  <text x="330" y="130" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">基底层 · 技能 · 模板 · CI</text>
+
+  <rect x="520" y="60" width="204" height="88" rx="6" fill="#f5f5f5"/>
+  <rect id="node-github-pr" x="520" y="60" width="204" height="88" rx="6" fill="#bf4520" fill-opacity="0.05" stroke="#bf4520" stroke-opacity="0.65" stroke-width="1" stroke-dasharray="4,4"/>
+  <rect x="530" y="68" width="68" height="14" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="564" y="78" fill="#bf4520" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GATE · V1.0</text>
+  <text x="622" y="108" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">GitHub PR</text>
+  <text x="622" y="130" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">CI 检查 · 审查 · merge.py</text>
+
+  <rect x="228" y="236" width="204" height="88" rx="6" fill="#f5f5f5"/>
+  <rect id="node-sweetwater" x="228" y="236" width="204" height="88" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <rect x="238" y="244" width="68" height="14" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.4" stroke-width="0.8"/>
+  <text x="272" y="254" fill="#2d3142" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SYNC · V1.0</text>
+  <text x="330" y="284" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">Sweetwater</text>
+  <text x="330" y="306" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">sync.py 分发 · 模板初始化</text>
+
+  <rect x="520" y="236" width="204" height="88" rx="6" fill="#f5f5f5"/>
+  <rect id="node-forge" x="520" y="236" width="204" height="88" rx="6" fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="530" y="244" width="52" height="14" rx="2" fill="none" stroke="#5a6580" stroke-opacity="0.45" stroke-width="0.8"/>
+  <text x="556" y="254" fill="#5a6580" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PLANNED</text>
+  <text x="622" y="284" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">Forge</text>
+  <text x="622" y="306" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">筛选与自动提 PR（规划中）</text>
+
+  <rect x="812" y="236" width="204" height="88" rx="6" fill="#f5f5f5"/>
+  <rect id="node-cradle" x="812" y="236" width="204" height="88" rx="6" fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="822" y="244" width="52" height="14" rx="2" fill="none" stroke="#5a6580" stroke-opacity="0.45" stroke-width="0.8"/>
+  <text x="848" y="254" fill="#5a6580" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PLANNED</text>
+  <text x="914" y="284" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">Cradle</text>
+  <text x="914" y="306" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">候选经验存储（规划中）</text>
+
+  <rect x="228" y="412" width="204" height="88" rx="6" fill="#f5f5f5"/>
+  <rect id="node-host" x="228" y="412" width="204" height="88" rx="6" fill="#4f5d75" fill-opacity="0.1" stroke="#5a6580" stroke-width="1"/>
+  <rect x="238" y="420" width="68" height="14" rx="2" fill="none" stroke="#5a6580" stroke-opacity="0.45" stroke-width="0.8"/>
+  <text x="272" y="430" fill="#5a6580" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REPO · V1.0</text>
+  <text x="330" y="460" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">Host</text>
+  <text x="330" y="482" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">业务仓库 · 本地规则与钩子</text>
+
+  <rect x="520" y="412" width="204" height="88" rx="6" fill="#f5f5f5"/>
+  <rect id="node-pearl" x="520" y="412" width="204" height="88" rx="6" fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="530" y="420" width="52" height="14" rx="2" fill="none" stroke="#5a6580" stroke-opacity="0.45" stroke-width="0.8"/>
+  <text x="556" y="430" fill="#5a6580" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PLANNED</text>
+  <text x="622" y="460" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">Pearl</text>
+  <text x="622" y="482" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">多源信号采集（规划中）</text>
+
+  <rect x="812" y="412" width="204" height="88" rx="6" fill="#f5f5f5"/>
+  <rect id="node-maze" x="812" y="412" width="204" height="88" rx="6" fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="822" y="420" width="52" height="14" rx="2" fill="none" stroke="#5a6580" stroke-opacity="0.45" stroke-width="0.8"/>
+  <text x="848" y="430" fill="#5a6580" font-size="8" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PLANNED</text>
+  <text x="914" y="460" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">Maze</text>
+  <text x="914" y="482" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">信号定层与路由（规划中）</text>
+
+  <line x1="776" y1="60" x2="776" y2="148" stroke="#bf4520" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="790" y="74" fill="#bf4520" font-size="8" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">V1.0 SCOPE &amp; ROADMAP</text>
+  <text x="790" y="98" fill="#4f5d75" font-size="13" font-style="italic" font-family="'Instrument Serif', 'Noto Serif CJK SC', 'Noto Serif SC', Georgia, serif" text-anchor="start">实线为 v1.0 已实现的分发与把关链路，</text>
+  <text x="790" y="120" fill="#4f5d75" font-size="13" font-style="italic" font-family="'Instrument Serif', 'Noto Serif CJK SC', 'Noto Serif SC', Georgia, serif" text-anchor="start">虚线为 v1.0 后规划的经验上行闭环。</text>
+
+  <line x1="40" y1="556" x2="1040" y2="556" stroke="#2d3142" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="40" y="574" fill="#5a6580" font-size="8" font-weight="500" font-family="'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.16em">LEGEND</text>
+  <rect x="40" y="582" width="16" height="12" rx="2" fill="#bf4520" fill-opacity="0.08" stroke="#bf4520" stroke-width="1"/>
+  <text x="64" y="592" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">规则事实源（v1.0）</text>
+  <rect x="240" y="582" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <text x="264" y="592" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">分发组件（v1.0）</text>
+  <rect x="440" y="582" width="16" height="12" rx="2" fill="#4f5d75" fill-opacity="0.1" stroke="#5a6580" stroke-width="1"/>
+  <text x="464" y="592" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">业务仓库（v1.0）</text>
+  <rect x="640" y="582" width="16" height="12" rx="2" fill="#bf4520" fill-opacity="0.05" stroke="#bf4520" stroke-opacity="0.65" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="664" y="592" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">准入闸门（v1.0）</text>
+  <rect x="840" y="582" width="16" height="12" rx="2" fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="864" y="592" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">规划中组件（v1.0 后）</text>
+  <line x1="40" y1="612" x2="68" y2="612" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workbench-architecture-arrow-accent)"/>
+  <text x="76" y="616" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">v1.0 已实现链路</text>
+  <line x1="240" y1="612" x2="268" y2="612" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <text x="276" y="616" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">v1.0 后规划链路</text>
+</svg>
