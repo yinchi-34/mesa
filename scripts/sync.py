@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """把 workbench 里的基底层、技能和 MCP 配置分发到 Claude Code、Codex、pi。
 
-用法（在 workbench 根目录，需要 Python 3.11 以上，只用标准库）：
+用法（在 workbench 根目录，需要 uv，只用标准库）：
 
-    python scripts/sync.py            # 执行同步
-    python scripts/sync.py --dry-run  # 只打印将要做的改动
+    uv run scripts/sync.py            # 执行同步
+    uv run scripts/sync.py --dry-run  # 只打印将要做的改动
 
 能建符号链接就建链接，否则（例如 Windows 没开开发者模式）改为复制。
 覆盖已有文件前先备份到 ~/.workbench-backup/<日期>/。重复运行结果不变。

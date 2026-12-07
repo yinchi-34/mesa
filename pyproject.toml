@@ -1,0 +1,21 @@
+# workbench 自身的 Python 工程配置：只用于管理脚本的运行环境、开发依赖与测试。
+# scripts/ 只用标准库，不作为包发布。
+[project]
+name = "workbench"
+version = "0.0.0"
+description = "AI 协作开发工作台：基底层、技能、模板与同步脚本"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra"]

@@ -1,4 +1,4 @@
-# workbench 自身的 CI：检查同步脚本。
+# workbench 自身的 CI：检查同步脚本。Python 版本、依赖由 uv 管理（pyproject.toml、uv.lock、.python-version）。
 name: ci
 
 on:
@@ -13,11 +13,19 @@ jobs:
   python:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.11 为 requires-python 下限，3.12 与 .python-version 一致。
+        python-version: ["3.11", "3.12"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.12"
-      - uses: astral-sh/ruff-action@v3
-      - run: ruff format --check .
-      - run: python -m unittest discover -s tests -v
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
