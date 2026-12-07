@@ -111,29 +111,27 @@ workbench/
 ├── mcp/servers.json          # Shared MCP servers, in the standard mcpServers format
 ├── configs/targets.toml      # Where each tool reads rules, skills, and MCP settings
 ├── scripts/
-│   ├── bootstrap.py          # New machine setup: checks tools, installs ccusage, configures the status line
+│   ├── bootstrap.py          # Setup: checks tools, installs Python and dev dependencies with uv, installs ccusage, configures the status line
 │   ├── sync.py               # Sync: distributes the base layer, skills, and MCP settings
 │   └── merge.py              # Merge: squash-merges only when all checks pass (guardrail layer 3)
 ├── tests/                    # Tests for the scripts
 └── evals/                    # Test-point checklists, common-issues checklist, cross-project records (progress, issues, baseline)
 ```
 
-## New machine setup
+## Setup
+
+Prerequisite: [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```sh
-python scripts/bootstrap.py --dry-run   # Preview the changes first
-python scripts/bootstrap.py
+uv run scripts/bootstrap.py [--dry-run]
 ```
 
-Lists missing tools with their install commands, installs ccusage with npm, and adds the `ccusage statusline` status line to `~/.claude/settings.json` (an existing custom status line is kept unless `--force` is given).
+Checks tools, installs Python and dev dependencies with `uv sync --locked`, installs ccusage, and configures the Claude Code status line (`--force` replaces an existing custom one).
 
 ## Syncing to each tool
 
-Requires Python 3.11 or later, with no dependencies to install. From the root of this repository:
-
 ```sh
-python scripts/sync.py --dry-run   # Preview the changes first
-python scripts/sync.py             # Apply
+uv run scripts/sync.py [--dry-run]
 ```
 
 Windows, WSL, and Linux each have their own home directory, so run it once in each environment.
@@ -181,7 +179,7 @@ For algorithm-practice repositories, see [templates/algorithm/TEMPLATE.md](templ
 The free plan has no branch protection for private repositories, so instead of merging on the web page, use:
 
 ```sh
-python <path to workbench>/scripts/merge.py <PR number>
+uv run --no-project <path to workbench>/scripts/merge.py <PR number>
 ```
 
 It waits for all of the pull request's checks to finish and squash-merges and deletes the branch only if they all pass. It refuses when any check fails, when there are no checks, or when the pull request is a draft or closed. Requires a logged-in gh.
@@ -199,7 +197,7 @@ It also refuses when the pull request modifies, deletes, or renames existing tes
 ## Development
 
 ```sh
-ruff check . && ruff format --check . && python -m unittest discover -s tests
+uv run ruff check . && uv run ruff format --check . && uv run pytest
 ```
 
 ## Skill roadmap

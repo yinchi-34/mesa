@@ -2,6 +2,7 @@
 
 ## 未发布
 
+- workbench 自身的 Python 环境改由 uv 管理：新增 pyproject.toml（requires-python >=3.11，开发依赖组含 pytest、ruff）、.python-version（3.12）与 uv.lock；测试统一用 pytest 运行；ci.yml 改用 setup-uv，按 3.11 与 3.12 矩阵执行 `uv sync --locked`、ruff 与 `uv run pytest`；README 中的脚本与开发命令改为 `uv run`。“新电脑初始化”更名为“初始化”并统一由 uv 完成：先安装 uv，再由 bootstrap.py 检查工具（新增 uv）并执行 `uv sync --locked` 安装 Python 与开发依赖。
 - retro 升至 v2：读取 PR 信息改用 REST 接口（gh api），不再依赖 GraphQL 的 gh pr view / checks，可在 Claude 云端会话中使用。
 - algorithm 模板的 CI 改为引用 go-ci.yml@v0.2。v0.1 标签从未创建，且 v0.2 之前的 go-ci.yml 存在 YAML 解析错误，无法使用。
 - 基底层新增“文档”规则：spec、计划、README、CHANGELOG、PR 描述、提交信息及审查报告统一采用书面风格，不以第二人称称呼读者，待决事项列为“待确认问题”。

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""新电脑初始化：检查工具是否装好、安装 ccusage、给 Claude Code 配置用量状态栏。
+"""初始化：检查工具是否装好、用 uv 安装 Python 与开发依赖、安装 ccusage、给 Claude Code 配置用量状态栏。
 
-用法（在 workbench 根目录）：
+需先安装 uv（见 README“初始化”一节），用法（在 workbench 根目录）：
 
-    python scripts/bootstrap.py            # 检查并初始化
-    python scripts/bootstrap.py --dry-run  # 只打印将要做的改动
+    uv run scripts/bootstrap.py            # 检查并初始化
+    uv run scripts/bootstrap.py --dry-run  # 只打印将要做的改动
 
 Windows、WSL、Linux 各跑一次。跑完再运行 scripts/sync.py 分发规则和技能。
 """
@@ -22,6 +22,7 @@ from sync import Syncer
 
 # (命令, 用途, 安装提示)
 TOOLS = [
+    ("uv", "Python 版本、依赖与环境", "https://docs.astral.sh/uv/getting-started/installation/"),
     ("git", "版本管理", "https://git-scm.com"),
     ("gh", "GitHub 操作、merge.py", "winget install GitHub.cli"),
     ("go", "leetcode-go", "https://go.dev/dl"),
@@ -46,6 +47,17 @@ def check_tools() -> list[str]:
             print(f"  ✗ {cmd:<14} {purpose}　安装：{hint}")
             missing.append(cmd)
     return missing
+
+
+def sync_python_env(repo: Path, dry_run: bool) -> None:
+    """按 .python-version 与 uv.lock 安装 Python 与开发依赖（pytest、ruff），与 CI 一致。"""
+    uv = shutil.which("uv")
+    if uv is None:
+        print("警告：找不到 uv，先安装 uv 再重跑以准备 Python 环境。")
+        return
+    print(("[dry-run] " if dry_run else "") + "uv sync --locked")
+    if not dry_run:
+        subprocess.run([uv, "sync", "--locked"], cwd=repo, check=True)
 
 
 def install_ccusage(dry_run: bool) -> None:
@@ -76,7 +88,7 @@ def configure_status_line(s: Syncer, force: bool) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="新电脑初始化")
+    parser = argparse.ArgumentParser(description="初始化")
     parser.add_argument("--home", default=Path.home(), type=Path, help="用户主目录")
     parser.add_argument("--dry-run", action="store_true", help="只打印将要做的改动，不写入")
     parser.add_argument("--force", action="store_true", help="替换已有的自定义状态栏")
@@ -85,8 +97,10 @@ def main(argv: list[str] | None = None) -> int:
     print("工具检查：")
     missing = check_tools()
 
-    s = Syncer(Path(__file__).resolve().parent.parent, args.home.resolve(), args.dry_run)
+    repo = Path(__file__).resolve().parent.parent
+    s = Syncer(repo, args.home.resolve(), args.dry_run)
     try:
+        sync_python_env(repo, args.dry_run)
         install_ccusage(args.dry_run)
         configure_status_line(s, args.force)
     except (OSError, ValueError, subprocess.CalledProcessError) as e:
@@ -96,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
     if missing:
         print(f"还缺 {len(missing)} 个工具：{', '.join(missing)}。装好后重跑本脚本。")
     else:
-        print("工具齐全。下一步：python scripts/sync.py")
+        print("工具齐全。下一步：uv run scripts/sync.py")
     return 0
 
 

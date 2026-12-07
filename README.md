@@ -111,29 +111,27 @@ workbench/
 ├── mcp/servers.json          # 通用 MCP，统一用标准 mcpServers 格式
 ├── configs/targets.toml      # 各工具读取规则、技能、MCP 的位置
 ├── scripts/
-│   ├── bootstrap.py          # 新电脑初始化：检查工具、装 ccusage、配状态栏
+│   ├── bootstrap.py          # 初始化：检查工具、uv 装 Python 与开发依赖、装 ccusage、配状态栏
 │   ├── sync.py               # 同步：分发基底层、技能、MCP
 │   └── merge.py              # 合并：检查全部通过才压缩合并（护栏第 3 层）
 ├── tests/                    # 脚本的测试
 └── evals/                    # 测试点清单、常见问题清单、跨项目记录（进度、问题、基线）
 ```
 
-## 新电脑初始化
+## 初始化
+
+前置：[uv](https://docs.astral.sh/uv/getting-started/installation/)。
 
 ```sh
-python scripts/bootstrap.py --dry-run   # 先看会改什么
-python scripts/bootstrap.py
+uv run scripts/bootstrap.py [--dry-run]
 ```
 
-列出缺哪些工具和安装命令；用 npm 装 ccusage；在 `~/.claude/settings.json` 里加 `ccusage statusline` 状态栏（已有自定义状态栏时保留，`--force` 才替换）。
+检查工具，`uv sync --locked` 安装 Python 与开发依赖，安装 ccusage，配置 Claude Code 状态栏（已有自定义状态栏时需 `--force`）。
 
 ## 同步到各工具
 
-需要 Python 3.11 以上，不用装任何依赖。在本仓库根目录：
-
 ```sh
-python scripts/sync.py --dry-run   # 先看会改什么
-python scripts/sync.py             # 执行
+uv run scripts/sync.py [--dry-run]
 ```
 
 Windows、WSL、Linux 各自是独立的主目录，每个环境各跑一次。
@@ -181,7 +179,7 @@ Windows、WSL、Linux 各自是独立的主目录，每个环境各跑一次。
 私有仓库免费版没有分支保护，不在网页上点合并，改用：
 
 ```sh
-python <workbench 路径>/scripts/merge.py <PR 编号>
+uv run --no-project <workbench 路径>/scripts/merge.py <PR 编号>
 ```
 
 等 PR 的检查全部跑完；全部通过才压缩合并并删除分支，有失败、没有检查、还是草稿或已关闭都拒绝。需要已登录的 gh。
@@ -199,7 +197,7 @@ PR 修改、删除或重命名已有测试文件时同样拒绝合并（新增�
 ## 开发
 
 ```sh
-ruff check . && ruff format --check . && python -m unittest discover -s tests
+uv run ruff check . && uv run ruff format --check . && uv run pytest
 ```
 
 ## 技能规划
