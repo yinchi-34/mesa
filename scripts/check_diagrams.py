@@ -31,7 +31,10 @@ def extract_top_svg(html_text: str, src_name: str) -> str:
             if depth > 0:
                 depth -= 1
                 if depth == 0:
+                    # 仅当 <svg> 前同行只有缩进时才带上缩进（供 dedent 对齐）；否则从 <svg> 本身开始
                     line_start = html_text.rfind("\n", 0, start) + 1
+                    if html_text[line_start:start].strip():
+                        line_start = start
                     raw = textwrap.dedent(html_text[line_start : match.end()]).strip()
                     try:
                         root = ET.fromstring(raw)
