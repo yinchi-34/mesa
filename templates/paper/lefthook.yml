@@ -1,0 +1,18 @@
+# 克隆后执行一次 lefthook install。不得使用 --no-verify 跳过钩子。
+# Windows 原生环境若无 python3 命令，须将下文的 python3 改为 python。
+pre-commit:
+  parallel: true
+  commands:
+    markdownlint:
+      glob: "*.md"
+      run: npx --yes markdownlint-cli2@0.24.1 {staged_files}
+    papers:
+      glob: "papers/**/*.md"
+      run: python3 scripts/check_papers.py {staged_files}
+    gitleaks:
+      run: gitleaks git --pre-commit --staged --redact --verbose
+
+pre-push:
+  commands:
+    papers:
+      run: python3 scripts/check_papers.py

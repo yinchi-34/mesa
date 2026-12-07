@@ -1,0 +1,17 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  docs:
+    # 固定版本号，避免 workbench 的变更直接影响本仓库；升级时手动修改标签。
+    uses: yinchi-34/workbench/.github/workflows/docs-ci.yml@v0.3
+    with:
+      check-command: python scripts/check_papers.py

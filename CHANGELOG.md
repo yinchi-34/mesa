@@ -2,6 +2,7 @@
 
 ## 未发布
 
+- 新增 paper 模板（论文总结类仓库）：总结模板与命名规则、只用标准库的格式检查脚本 check_papers.py（文件名、front matter 字段、必备章节，测试见 tests/test_check_papers.py）、markdownlint 配置、lefthook 钩子与 CI 调用示例（固定 v0.3，合并后需打标签）。新增可复用 CI docs-ci.yml（markdownlint-cli2 与自定义检查命令，保留 main 失败开 issue）。paper 模板附带 paper-summary 技能骨架（`.claude/skills/paper-summary/SKILL.md`），仅保留章节结构，具体内容在业务仓库中补充。
 - retro 升至 v2：读取 PR 信息改用 REST 接口（gh api），不再依赖 GraphQL 的 gh pr view / checks，可在 Claude 云端会话中使用。
 - algorithm 模板的 CI 改为引用 go-ci.yml@v0.2。v0.1 标签从未创建，且 v0.2 之前的 go-ci.yml 存在 YAML 解析错误，无法使用。
 - 基底层新增“文档”规则：spec、计划、README、CHANGELOG、PR 描述、提交信息及审查报告统一采用书面风格，不以第二人称称呼读者，待决事项列为“待确认问题”。

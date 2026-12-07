@@ -1,0 +1,5 @@
+# 论文原文不提交至仓库，仅记录链接。
+*.pdf
+node_modules/
+__pycache__/
+.venv/

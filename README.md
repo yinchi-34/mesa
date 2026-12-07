@@ -102,11 +102,13 @@ workbench/
 │   └── role-*/               # 6 个协作角色：产品经理、负责人、规划者、执行者、审查者、专项审查者
 ├── templates/
 │   ├── algorithm/            # 刷题类 Go 仓库模板（说明见 TEMPLATE.md）
-│   └── fullstack/            # 前后端多 agent 协作模板：子 agent 配置、接口影响索引、测试保护钩子
+│   ├── fullstack/            # 前后端多 agent 协作模板：子 agent 配置、接口影响索引、测试保护钩子
+│   └── paper/                # 论文总结类仓库模板：总结格式、格式检查脚本、markdownlint、技能骨架
 ├── .github/workflows/
 │   ├── go-ci.yml             # 可复用 CI：gofmt、vet、golangci-lint、test；main 失败开 issue
 │   ├── python-ci.yml         # 可复用 CI：ruff、pytest，可选 PostgreSQL / Redis 服务；main 失败开 issue
 │   ├── web-ci.yml            # 可复用 CI：前端 lint、类型检查、测试（pnpm）；main 失败开 issue
+│   ├── docs-ci.yml           # 可复用 CI：markdownlint 与仓库自定义检查命令；main 失败开 issue
 │   └── ci.yml                # 本仓库自身的 CI（同步脚本的测试）
 ├── mcp/servers.json          # 通用 MCP，统一用标准 mcpServers 格式
 ├── configs/targets.toml      # 各工具读取规则、技能、MCP 的位置
@@ -174,7 +176,7 @@ Windows、WSL、Linux 各自是独立的主目录，每个环境各跑一次。
 
 ## 新建业务仓库
 
-刷题类见 [templates/algorithm/TEMPLATE.md](templates/algorithm/TEMPLATE.md)，前后端多 agent 协作类见 [templates/fullstack/TEMPLATE.md](templates/fullstack/TEMPLATE.md)。业务仓库的 CI 只写几行调用本仓库的 go-ci.yml、python-ci.yml 或 web-ci.yml 并固定版本号；本仓库是私有的话，需要在 Settings → Actions → General → Access 里允许自己名下的其他仓库调用。
+刷题类见 [templates/algorithm/TEMPLATE.md](templates/algorithm/TEMPLATE.md)，前后端多 agent 协作类见 [templates/fullstack/TEMPLATE.md](templates/fullstack/TEMPLATE.md)，论文总结类见 [templates/paper/TEMPLATE.md](templates/paper/TEMPLATE.md)。业务仓库的 CI 只写几行调用本仓库的 go-ci.yml、python-ci.yml、web-ci.yml 或 docs-ci.yml 并固定版本号；本仓库是私有的话，需要在 Settings → Actions → General → Access 里允许自己名下的其他仓库调用。
 
 ## 合并 PR
 

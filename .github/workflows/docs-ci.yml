@@ -1,0 +1,72 @@
+# 可复用的文档 CI：Markdown 检查与仓库自定义检查命令。
+# 业务仓库调用方式见 templates/paper/.github/workflows/ci.yml。
+name: docs-ci
+
+on:
+  workflow_call:
+    inputs:
+      markdown-globs:
+        description: 需要检查的 Markdown 文件（空格分隔的 glob）
+        type: string
+        default: "**/*.md"
+      markdownlint-version:
+        description: markdownlint-cli2 版本
+        type: string
+        default: 0.24.1
+      check-command:
+        description: 仓库自定义检查命令，留空则跳过
+        type: string
+        default: ""
+      alert-on-main-failure:
+        description: "main 上失败时自动开 issue（需要调用方授予 issues: write）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: markdownlint
+        env:
+          GLOBS: ${{ inputs.markdown-globs }}
+          VERSION: ${{ inputs.markdownlint-version }}
+        # GLOBS 不加引号，以便按空格拆分为多个参数；set -f 关闭 shell 展开，glob 由 markdownlint-cli2 自行展开。
+        run: |
+          set -f
+          npx --yes "markdownlint-cli2@${VERSION}" $GLOBS
+
+      - name: 自定义检查
+        if: inputs.check-command != ''
+        run: ${{ inputs.check-command }}
+
+  alert:
+    needs: lint
+    if: failure() && inputs.alert-on-main-failure && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: 开 issue 告警
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh issue create \
+            --title "main CI 失败（文档）：${SHA:0:7}" \
+            --body "推送到 main 的提交 ${SHA} 未通过文档 CI。运行记录：${RUN_URL}"

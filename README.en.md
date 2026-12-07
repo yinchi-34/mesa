@@ -102,11 +102,13 @@ workbench/
 │   └── role-*/               # 6 collaboration roles: product manager, lead, planner, executor, reviewer, specialist reviewer
 ├── templates/
 │   ├── algorithm/            # Template for Go algorithm-practice repositories (see TEMPLATE.md)
-│   └── fullstack/            # Template for frontend/backend multi-agent work: subagent configs, API impact index, test-protection hook
+│   ├── fullstack/            # Template for frontend/backend multi-agent work: subagent configs, API impact index, test-protection hook
+│   └── paper/                # Template for paper-summary repositories: summary format, format checker, markdownlint, skill skeleton
 ├── .github/workflows/
 │   ├── go-ci.yml             # Reusable CI: gofmt, vet, golangci-lint, test; opens an issue when main fails
 │   ├── python-ci.yml         # Reusable CI: ruff, pytest, optional PostgreSQL / Redis services; opens an issue when main fails
 │   ├── web-ci.yml            # Reusable CI: frontend lint, type check, tests (pnpm); opens an issue when main fails
+│   ├── docs-ci.yml           # Reusable CI: markdownlint and a repository-defined check command; opens an issue when main fails
 │   └── ci.yml                # CI for this repository (tests for the sync scripts)
 ├── mcp/servers.json          # Shared MCP servers, in the standard mcpServers format
 ├── configs/targets.toml      # Where each tool reads rules, skills, and MCP settings
@@ -174,7 +176,7 @@ Feature development has four steps; see [docs/workflow.md](docs/workflow.md) for
 
 ## Creating a project repository
 
-For algorithm-practice repositories, see [templates/algorithm/TEMPLATE.md](templates/algorithm/TEMPLATE.md); for frontend/backend multi-agent projects, see [templates/fullstack/TEMPLATE.md](templates/fullstack/TEMPLATE.md). A project repository's CI is only a few lines that call this repository's go-ci.yml, python-ci.yml or web-ci.yml with a pinned version. If this repository is private, allow other repositories under your account to call it under Settings → Actions → General → Access.
+For algorithm-practice repositories, see [templates/algorithm/TEMPLATE.md](templates/algorithm/TEMPLATE.md); for frontend/backend multi-agent projects, see [templates/fullstack/TEMPLATE.md](templates/fullstack/TEMPLATE.md); for paper-summary repositories, see [templates/paper/TEMPLATE.md](templates/paper/TEMPLATE.md). A project repository's CI is only a few lines that call this repository's go-ci.yml, python-ci.yml, web-ci.yml or docs-ci.yml with a pinned version. If this repository is private, allow other repositories under your account to call it under Settings → Actions → General → Access.
 
 ## Merging pull requests
 
