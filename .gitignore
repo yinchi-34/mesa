@@ -17,3 +17,7 @@ __pycache__/
 *.local.*
 .pytest_cache/
 .ruff_cache/
+
+# Gemini CLI
+.gemini/
+gha-creds-*.json
