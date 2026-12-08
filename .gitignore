@@ -15,3 +15,5 @@ __pycache__/
 # 本地私密内容
 .env
 *.local.*
+.pytest_cache/
+.ruff_cache/
