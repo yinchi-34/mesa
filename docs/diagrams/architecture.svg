@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated from docs/diagrams/architecture.html (sha256:55ff388f55ae98d9). DO NOT EDIT. -->
 <svg id="workbench-architecture-root" viewBox="0 0 1080 656" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="workbench-architecture-title workbench-architecture-desc">
   <title id="workbench-architecture-title">workbench 总体架构图（v1.0 与远期闭环规划）</title>
   <desc id="workbench-architecture-desc">展示 workbench v1.0 已实现的规则源 Mesa、分发层 Sweetwater、业务仓库 Host 与准入闸门 GitHub PR 实线链路，以及 v1.0 之后规划的 Pearl、Maze、Cradle、Forge 虚线经验上行链路。</desc>
@@ -21,15 +22,15 @@
   <text x="60" y="454" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">业务仓库运行层</text>
   <text x="60" y="478" fill="#4f5d75" font-size="12" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="start">业务承载与远期信号上行</text>
 
-  <line id="edge-mesa-to-sweetwater" x1="330" y1="148" x2="330" y2="236" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workbench-architecture-arrow-accent)"/>
-  <line id="edge-sweetwater-to-host" x1="330" y1="324" x2="330" y2="412" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workbench-architecture-arrow-accent)"/>
-  <line id="edge-host-to-pearl" x1="432" y1="456" x2="520" y2="456" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
-  <line id="edge-pearl-to-maze" x1="724" y1="456" x2="812" y2="456" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
-  <line id="edge-maze-to-cradle" x1="914" y1="412" x2="914" y2="324" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
-  <line id="edge-cradle-to-forge" x1="812" y1="268" x2="724" y2="268" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
-  <line id="edge-forge-to-cradle" x1="724" y1="292" x2="812" y2="292" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
-  <line id="edge-forge-to-github-pr" x1="622" y1="236" x2="622" y2="148" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
-  <line id="edge-github-pr-to-mesa" x1="520" y1="104" x2="432" y2="104" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workbench-architecture-arrow-accent)"/>
+  <line id="edge-mesa-to-sweetwater" data-source="mesa" data-target="sweetwater" data-direction="forward" x1="330" y1="148" x2="330" y2="236" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workbench-architecture-arrow-accent)"/>
+  <line id="edge-sweetwater-to-host" data-source="sweetwater" data-target="host" data-direction="forward" x1="330" y1="324" x2="330" y2="412" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workbench-architecture-arrow-accent)"/>
+  <line id="edge-host-to-pearl" data-source="host" data-target="pearl" data-direction="forward" x1="432" y1="456" x2="520" y2="456" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-pearl-to-maze" data-source="pearl" data-target="maze" data-direction="forward" x1="724" y1="456" x2="812" y2="456" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-maze-to-cradle" data-source="maze" data-target="cradle" data-direction="forward" x1="914" y1="412" x2="914" y2="324" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-cradle-to-forge" data-source="cradle" data-target="forge" data-direction="forward" x1="812" y1="268" x2="724" y2="268" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-forge-to-cradle" data-source="forge" data-target="cradle" data-direction="forward" x1="724" y1="292" x2="812" y2="292" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-forge-to-github-pr" data-source="forge" data-target="github-pr" data-direction="forward" x1="622" y1="236" x2="622" y2="148" stroke="#4f5d75" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#workbench-architecture-arrow)"/>
+  <line id="edge-github-pr-to-mesa" data-source="github-pr" data-target="mesa" data-direction="forward" x1="520" y1="104" x2="432" y2="104" stroke="#bf4520" stroke-width="1.4" marker-end="url(#workbench-architecture-arrow-accent)"/>
 
   <rect id="mask-mesa-to-sweetwater" x="338" y="182" width="76" height="20" rx="2" fill="#f5f5f5"/>
   <text x="376" y="197" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" text-anchor="middle">规则与配置</text>

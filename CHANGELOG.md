@@ -2,6 +2,8 @@
 
 ## 未发布
 
+- 新增 `architecture-diagram` 技能（v1）与 `scripts/check_diagrams.py`：规定架构图基于 `diagram-design` 维护自包含 `HTML` 源文件并导出独立 `SVG`，CI 校验 `SVG` 由源文件生成且未手改；`code-review` 升至 v2，增加涉及架构图时执行浏览器渲染检查项。
+- 新增 `docs/architecture.md` 与 `docs/diagrams/architecture.svg`：明确 `workbench` `v1.0` 已实现范围与远期规划组件的职责边界。
 - workbench 自身的 Python 环境改由 uv 管理：新增 pyproject.toml（requires-python >=3.11，开发依赖组含 pytest、ruff）、.python-version（3.12）与 uv.lock；测试统一用 pytest 运行；ci.yml 改用 setup-uv，按 3.11 与 3.12 矩阵执行 `uv sync --locked`、ruff 与 `uv run pytest`；README 中的脚本与开发命令改为 `uv run`。“新电脑初始化”更名为“初始化”并统一由 uv 完成：先安装 uv，再由 bootstrap.py 检查工具（新增 uv）并执行 `uv sync --locked` 安装 Python 与开发依赖。
 - retro 升至 v2：读取 PR 信息改用 REST 接口（gh api），不再依赖 GraphQL 的 gh pr view / checks，可在 Claude 云端会话中使用。
 - algorithm 模板的 CI 改为引用 go-ci.yml@v0.2。v0.1 标签从未创建，且 v0.2 之前的 go-ci.yml 存在 YAML 解析错误，无法使用。

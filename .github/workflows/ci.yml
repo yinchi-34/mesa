@@ -1,4 +1,4 @@
-# workbench 自身的 CI：检查同步脚本。Python 版本、依赖由 uv 管理（pyproject.toml、uv.lock、.python-version）。
+# workbench 自身的 CI：检查同步脚本与架构图同步性。Python 版本、依赖由 uv 管理（pyproject.toml、uv.lock、.python-version）。
 name: ci
 
 on:
@@ -29,3 +29,4 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+      - run: uv run python scripts/check_diagrams.py
