@@ -1,4 +1,4 @@
-# mesa 工程配置：管理下半环流水线包与 scripts/ 运行环境、开发依赖及测试。
+# mesa 工程配置：管理下半环流水线包（pearl/maze/cradle/mesa）与 scripts/ 运行环境、开发依赖及测试。
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
@@ -12,6 +12,9 @@ dependencies = [
     "pydantic>=2.0",
 ]
 
+[project.scripts]
+mesa = "mesa.cli:main"
+
 [dependency-groups]
 dev = [
     "pytest>=8",
@@ -19,7 +22,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["pearl", "maze", "cradle"]
+packages = ["mesa", "pearl", "maze", "cradle"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
