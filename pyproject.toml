@@ -19,7 +19,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["pearl"]
+packages = ["pearl", "maze"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
