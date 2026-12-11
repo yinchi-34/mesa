@@ -21,3 +21,9 @@ __pycache__/
 # Gemini CLI
 .gemini/
 gha-creds-*.json
+
+# Mesa 本地状态与构建产物
+.mesa/
+*.db-shm
+*.db-wal
+*.egg-info/

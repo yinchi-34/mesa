@@ -1,11 +1,16 @@
-# workbench 自身的 Python 工程配置：只用于管理脚本的运行环境、开发依赖与测试。
-# scripts/ 只用标准库，不作为包发布。
+# mesa 工程配置：管理下半环流水线包与 scripts/ 运行环境、开发依赖及测试。
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
-name = "workbench"
-version = "0.0.0"
-description = "AI 协作开发工作台：基底层、技能、模板与同步脚本"
+name = "mesa"
+version = "0.1.0"
+description = "跨仓库 AI 编程规则源与经验进化工作流：规则基底层、技能、模板与下半环信号采集流水线"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "pydantic>=2.0",
+]
 
 [dependency-groups]
 dev = [
@@ -13,8 +18,8 @@ dev = [
     "ruff>=0.8",
 ]
 
-[tool.uv]
-package = false
+[tool.hatch.build.targets.wheel]
+packages = ["pearl"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
